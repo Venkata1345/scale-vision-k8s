@@ -1,0 +1,10 @@
+torch
+torchvision
+onnx
+onnxruntime
+fastapi
+uvicorn
+python-multipart
+numpy
+pillow
+onnxscript

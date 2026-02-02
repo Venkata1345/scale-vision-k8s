@@ -1,0 +1,18 @@
+# Python junk
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment (The #1 thing to ignore)
+venv/
+.env
+
+# Model Artifacts (We will regenerate this in the cloud)
+models/
+
+# VS Code settings
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db
