@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scale-vision-app
+spec:
+  replicas: 2               # 1. DESIRED STATE: We want 2 copies running at all times
+  selector:
+    matchLabels:
+      app: scale-vision
+  template:
+    metadata:
+      labels:
+        app: scale-vision
+    spec:
+      containers:
+      - name: scale-vision-container
+        image: scale-vision:latest  # The image we built locally
+        imagePullPolicy: Never      # CRITICAL: Tells K8s "Don't look on the internet, use my local library"
+        ports:
+        - containerPort: 8000
+        resources:                  # Best Practice: Limit how much CPU/RAM they can steal
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: scale-vision-service
+spec:
+  type: LoadBalancer        # 2. THE DOORMAN: Exposes the app to your browser
+  selector:
+    app: scale-vision       # Routes traffic to pods labeled "scale-vision"
+  ports:
+  - port: 80                # You visit localhost:80 (standard web port)
+    targetPort: 8000        # It forwards to container:8000
